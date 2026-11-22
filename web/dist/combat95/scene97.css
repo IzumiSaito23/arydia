@@ -210,3 +210,14 @@
  #field.tracks-open:has(#card-actions:not([hidden])) #focus-tools{grid-row:3}
  #field.tracks-open:has(#card-actions:not([hidden])) #track-dock{grid-row:1 / 4}
 }
+
+.enemy-code.kel-grid{display:grid;gap:3px;place-content:center;min-width:51px;padding:4px 7px;font-size:17px;line-height:1.05;position:relative}
+.enemy-code.kel-grid.selected{padding-inline:6px}
+.enemy-code.kel-grid small{font-size:10px;font-weight:700;white-space:nowrap}
+.enemy-code.kel-grid.is-defeated::after{top:34%}
+.kel-letters{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:14px 0;padding:12px;border-radius:12px;background:var(--sage)}
+.kel-letters dt{font-weight:800}
+.kel-letters dd{margin:0}
+.kel-roster-grids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.kel-roster-grids .selection{text-align:left;padding:7px 10px;border-radius:10px;background:var(--sage)}
+.kel-roster-grids small{display:block}

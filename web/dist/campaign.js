@@ -2,12 +2,12 @@
 'use strict';
 const M=root.CampaignModel,esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let H,assets,error='',loading,searchMode=0,searchTerms=['',''],bagTab=0,bagQuery='',cardView,addView,mapView;
-const WEB_VERSION='3.9.3';
+const WEB_VERSION='4.0';
 const state=()=>H.state(),owner=()=>H.page()==='personalInventory'?H.active()?.id:null;
 const button=(action,label,data='',cls='')=>`<button type="button" class="btn ${cls}" data-camp="${action}" ${data}>${label}</button>`;
 const tabs=(labels,index,kind)=>`<div class="camp-tabs" role="tablist">${labels.map((t,i)=>button('tab',esc(t),`data-kind="${kind}" data-index="${i}" role="tab" aria-selected="${index===i}"`,index===i?'selected':'')).join('')}</div>`;
 const heading=(title,right='')=>`<div class="camp-heading"><h1>${esc(title)}</h1>${right}</div>`;
-function load(){if(loading)return loading;loading=Promise.all(['card-database','team-inventory-catalog','portraits','rule-names','rule-icons','racial-rules','map-boards','fishing-cards'].map(n=>fetch(`catalog/${n}.json`).then(r=>{if(!r.ok)throw Error('资料暂时无法加载，请联网后重试');return r.json();}))).then(([cards,meta,portraits,names,icons,racial,maps,fishing])=>{assets={cards:[...cards.cards,...maps.cards,...fishing.cards],meta:meta.cards,portraits:portraits.portraitsBySource||{},names,icons,racial};assets.index=M.indexRecords(root.DATA.records,assets.cards);if(H)H.render();}).catch(e=>{error=e.message;if(H)H.render();});return loading;}
+function load(){if(loading)return loading;loading=Promise.all(['card-database','team-inventory-catalog','portraits','rule-names','rule-icons','racial-rules','map-boards','fishing-cards','epic-hunt-cards'].map(n=>fetch(`catalog/${n}.json`).then(r=>{if(!r.ok)throw Error('资料暂时无法加载，请联网后重试');return r.json();}))).then(([cards,meta,portraits,names,icons,racial,maps,fishing,epic])=>{assets={cards:[...cards.cards,...maps.cards,...fishing.cards,...epic.cards],meta:meta.cards,portraits:portraits.portraitsBySource||{},names,icons,racial};assets.index=M.indexRecords(root.DATA.records,assets.cards);if(H)H.render();}).catch(e=>{error=e.message;if(H)H.render();});return loading;}
 function indexRecord(id){return root.Core.resolve(id)||assets?.index.find(r=>r.id===id);}
 function cardDisplay(id){const code=id.split('-')[0],name=Object.keys(M.codes).find(k=>M.codes[k]===code);return name?name+(code==='FTL'?'':'-')+id.slice(code.length+1):root.Core.display(id);}
 function byKey(key){return assets?.cards.find(c=>c.key===key);}
@@ -20,7 +20,7 @@ function byReference(id){
  return [];
 }
 function cardOf(entry){return byKey(entry.cardKey)||byReference(entry.reference)[0];}
-function tokenize(text){return esc(text).replace(/\{([\w-]+)\}/g,(_,key)=>assets.icons[key]?`<img class="camp-rule-icon" src="${esc(assets.icons[key])}" alt="${esc(assets.names[key]||key)}" title="${esc(assets.names[key]||key)}">`:`<span class="camp-rule">${esc(assets.names[key]||key)}</span>`).replace(/(?:(?:事件|人物|互动|键钥|委托|鱼类|钓技|大型|中型|小型|长条)-\d+[A-E]?|板块-垂钓\d+)/g,s=>button('reference',s,`data-reference="${esc(s)}"`,'camp-inline'));}
+function tokenize(text){return esc(text).replace(/\{([\w-]+)\}/g,(_,key)=>assets.icons[key]?`<img class="camp-rule-icon" src="${esc(assets.icons[key])}" alt="${esc(assets.names[key]||key)}" title="${esc(assets.names[key]||key)}">`:`<span class="camp-rule">${esc(assets.names[key]||key)}</span>`).replace(/(?:(?:事件|人物|互动|键钥|委托|敌人|旅行|鱼类|钓技|大型|中型|小型|长条)-\d+[A-E]?|板块-垂钓\d+)/g,s=>button('reference',s,`data-reference="${esc(s)}"`,'camp-inline'));}
 function shell(page){
  if(!assets)return heading(page==='map'?'地图':page.includes('Inventory')?'个人背包':page==='inventory'?'团队背包':'检索')+`<section class="panel"><p>${esc(error||'正在加载卡牌资料…')}</p>${error?button('retry','重试'):''}</section>`;
  if(page==='inventory'||page==='personalInventory')return inventoryPage();if(page==='search')return searchPage();if(page==='map')return mapPage();return '';
@@ -62,8 +62,19 @@ function sourceArt(block){
  const style=block.transparentArt?'camp-card-scan camp-card-cutout':'camp-card-scan';
  return '<a class="'+style+'" href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="'+label+'" loading="lazy" width="'+width+'" height="'+height+'"></a>';
 }
+function cardBlock(block){
+ if(block.kind==='map_scan')return sourceArt(block);
+ if(block.kind==='attack_track'&&block.nodes?.length)return root.Skills92.track(block);
+ if(block.kind==='table'&&block.columns?.length&&block.rows?.length){
+  const cell=(tag,value)=>`<${tag}>${tokenize(value)}</${tag}>`;
+  return `<table><thead><tr>${block.columns.map(value=>cell('th',value)).join('')}</tr></thead><tbody>${block.rows.map(row=>`<tr>${row.map(value=>cell('td',value)).join('')}</tr>`).join('')}</tbody></table>`;
+ }
+ if(!block.text)return '';
+ const tag=block.kind==='heading'?'h3':block.style==='dialogue'?'blockquote':'p';
+ return `<${tag}>${tokenize(block.text).replace(/\n/g,'<br>')}</${tag}>`;
+}
 function paintCard(){const v=cardView,c=v.card,f=c.faces[v.face],visible=v.owned||state().prefs.databaseText||v.revealed.has(v.face),title=v.named?esc(f.title||c.title):button('cardTitle','显示卡牌标题');const variants=assets.cards.filter(x=>x.category===c.category&&x.number===c.number&&x.state);
- const photo=assets.portraits[f.source],body=visible?`<article class="camp-card-body" data-category="${esc(c.category)}">${photo?`<img class="camp-npc" src="${esc(photo)}" alt="${esc(f.title||c.title)}">`:''}${f.blocks?.length?f.blocks.map(b=>b.kind==='map_scan'?sourceArt(b):b.text?(b.kind==='heading'?`<h3>${tokenize(b.text)}</h3>`:`<${b.style==='dialogue'?'blockquote':'p'}>${tokenize(b.text).replace(/\n/g,'<br>')}</${b.style==='dialogue'?'blockquote':'p'}>`):'').join(''):`<p>${tokenize(f.workbookText||'请参照实体卡牌。').replace(/\n/g,'<br>')}</p>`}</article>`:`<div class="panel"><p>正文可能包含剧情，请按实体游戏指示查阅。</p>${button('revealCard','展开卡牌正文','','primary')}</div>`;
+ const photo=assets.portraits[f.source],body=visible?`<article class="camp-card-body" data-category="${esc(c.category)}">${photo?`<img class="camp-npc" src="${esc(photo)}" alt="${esc(f.title||c.title)}">`:''}${f.blocks?.length?f.blocks.map(cardBlock).join(''):`<p>${tokenize(f.workbookText||'请参照实体卡牌。').replace(/\n/g,'<br>')}</p>`}</article>`:`<div class="panel"><p>正文可能包含剧情，请按实体游戏指示查阅。</p>${button('revealCard','展开卡牌正文','','primary')}</div>`;
  const entry=v.entryId?M.bag(state(),v.ownerId).cards.find(e=>e.id===v.entryId&&e.cardKey===c.key):null;
  const memo=entry?`<section class="camp-card-memo" role="region" aria-label="这张卡的备注"><h3>这张卡的备注</h3><textarea id="camp-card-memo" maxlength="20000" rows="2" placeholder="记录用途、线索或待办事项">${esc(v.memoDraft??entry.note)}</textarea><div><small id="camp-memo-status" role="status"></small>${button('saveCardMemo','保存备注','','primary small')}</div></section>`:'';
  H.modal('campaignCard',esc(v.named||visible?c.display:c.number)+(v.entryId?button('sourceSearch','检索','aria-label="转到检索这张卡"','camp-source-jump'):''),`<div class="camp-card-title">${title}</div>${(v.named||visible)&&variants.length>1?`<div class="camp-variants">${variants.map(x=>button('cardVariant',esc(x.state),`data-key="${esc(x.key)}"`,x.key===c.key?'primary':'')).join('')}</div>`:''}${c.faces.length>1?tabs(c.faces.map((f,i)=>f.label||['正面','背面'][i]||'卡面'+(i+1)),v.face,'face'):''}<div id="camp-reading">${body}</div>`,'',memo);
@@ -139,7 +150,7 @@ let mapWarned=false;
 function mapWarning(){if(mapWarned||localStorage.getItem('arydia-map-warning-skip')==='yes')return;mapWarned=true;H.modal('campaignMapWarning','初见不建议使用此地图功能',`<p>${spoilerText}</p><label><input type="checkbox" id="camp-map-skip">下次不再提醒</label>`,button('acceptMapWarning','我已了解','','primary'));}
 function searchPrefs(){if(!searchMode)return H.indexFilters();const p=state().prefs;H.modal('campaignSearchPrefs','防剧透设置',`<label><input type="checkbox" id="camp-show-titles" ${p.databaseTitles?'checked':''}>显示卡牌标题与字母状态</label><label><input type="checkbox" id="camp-show-text" ${p.databaseText?'checked':''}>默认展开卡牌正文（涉及剧透）</label>`,button('saveSearchPrefs','保存','','primary'));}
 function iconLegend(){const keys=['hp','mp','sp','rp','xp','combo','threat','kae','defense','durability','marker','damage','bonus_damage','piercing_damage','distance','flip','move','success','failure','hex_success','hex_failure','event','return','discard','archive','melee','ranged','area','rest','insight'];H.modal('campaignLegend','游戏图标说明',['hp',...keys.filter(k=>k!=='hp'),'hit_point','armored_point','weak_point','critical'].map(key=>`<div class="camp-legend-row">${assets.icons[key]?`<img src="${esc(assets.icons[key])}" alt="">`:''}<b>${esc(assets.names[key]||({hit_point:'生命点',armored_point:'护甲点',weak_point:'弱点',critical:'暴击'})[key]||key)}</b></div>`).join(''));}
-function updates(startup=false){H.modal(startup?'welcomeCampaignUpdate':'campaignUpdate','更新公告',`<h3>本次更新 · ${WEB_VERSION}</h3><p>• 完善骷髅的骸骨堆翻面、复苏和摧毁操作。<br>• 为敌人 AI 卡加上类别标识，改善卡面提示的可读性。<br>• 修复护盾击破后弱点图标偏小、边框缺失的问题。</p><h3>卡牌文本说明</h3><p>卡牌文本经过手工初步校对，仍可能有错字、漏字或内容不准确的地方，请以实体卡牌和说明书为准。发现问题可以在交流群反馈，后续会继续修正。</p><h3>剧透提醒</h3><p>${spoilerText}</p><h3>免费使用，自愿支持</h3><p>本软件由个人开发和维护，所有功能完全免费。整理资料、校对和维护需要投入时间，如果软件对你有帮助，欢迎自愿打赏支持。是否赞助都不影响正常使用。</p>${H.supportButtons()}<h3>软件更新</h3><p>目前请通过 QQ 交流群的群文件下载更新。后续如果收到的赞助足以承担服务器的运行和维护费用，就会加入在线更新功能。软件始终免费，是否赞助都不影响正常使用。</p><p>交流群：328669965</p>`,button('acceptUpdates',startup?'开始使用':'关闭',`data-startup="${startup}"`,'primary'));localStorage.setItem('arydia-web-update-seen',WEB_VERSION);}
+function updates(startup=false){H.modal(startup?'welcomeCampaignUpdate':'campaignUpdate','更新公告',`<h3>本次更新 · ${WEB_VERSION}</h3><p>• 补充了「史诗狩猎」扩展的中文卡牌与凯尔战斗资料。<br>• 更新了骑鳗龙虾插图，修复了部分已知问题。</p><h3>卡牌文本说明</h3><p>卡牌文本经过手工初步校对，仍可能有错字、漏字或内容不准确的地方，请以实体卡牌和说明书为准。发现问题可以在交流群反馈，后续会继续修正。</p><h3>剧透提醒</h3><p>${spoilerText}</p><h3>免费使用，自愿支持</h3><p>本软件由个人开发和维护，所有功能完全免费。整理资料、校对和维护需要投入时间，如果软件对你有帮助，欢迎自愿打赏支持。是否赞助都不影响正常使用。</p>${H.supportButtons()}<h3>软件更新</h3><p>目前请通过 QQ 交流群的群文件下载更新。后续如果收到的赞助足以承担服务器的运行和维护费用，就会加入在线更新功能。软件始终免费，是否赞助都不影响正常使用。</p><p>交流群：328669965</p>`,button('acceptUpdates',startup?'开始使用':'关闭',`data-startup="${startup}"`,'primary'));localStorage.setItem('arydia-web-update-seen',WEB_VERSION);}
 function startNotices(){if(localStorage.getItem('arydia-web-free-skip')==='yes')return nextNotice();H.modal('welcomeCampaignFree','免费与防骗提醒','<h2>完全免费，请勿购买</h2><p>本软件由 IzumiSaito 个人开发，下载、使用及全部功能均不收取费用，请勿通过付费渠道购买。任何售卖本软件、收费解锁功能等行为均与作者无关，请提高警惕，谨防受骗。</p><p>软件内赞助仅为自愿支持，不影响正常使用。</p><label><input type="checkbox" id="camp-free-skip">下次不再提醒</label>',button('acceptFree','我已知晓','','primary'));}
 function nextNotice(){if(localStorage.getItem('arydia-web-update-seen')!==WEB_VERSION)updates(true);else if(root.Intro&&!Intro.accepted())Intro.show();else showStorageAd();}
 function showStorageAd(){

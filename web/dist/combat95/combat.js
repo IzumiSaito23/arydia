@@ -25,6 +25,11 @@ let state,loadError=null,page='field',scene='overview',mode='free',draft=null,no
 let options={hitStyle:'cube',tilt:false,haptics:true,sound:true,trajectories:false,viewVersion:105},session={role:'solo',connected:false,members:[],revision:0,browser:location.pathname.startsWith('/combat/')},pending=false,proposal=null,proposalOwner=null,shelfOpen=false,closed=false,roomPoll=0;
 const requests=new Map(),spriteCache=new Map();
 const current=()=>state.foes[state.selected],template=f=>D.templates.find(t=>t.key===f?.template),attack=()=>state.attacks.find(w=>w.id===state.attack)||state.attacks[0];
+const kelFaceNames={'X':'本体','K':'分身1','L、M':'分身2','Y、Z':'苏菲'};
+const isKelGrid=t=>t?.cardId==='FOE-722';
+const kelGrids=foes=>foes.filter(f=>isKelGrid(template(f)));
+const kelLetter=t=>t.epicLabel.letter.replaceAll('、','/');
+const kelName=t=>kelFaceNames[t.epicLabel.letter];
 function warmSprite(src){if(!spriteCache.has(src)){const im=new Image();im.src=src;spriteCache.set(src,im.decode().catch(()=>{}));}return spriteCache.get(src);}
 try{const raw=window.AndroidCombat?AndroidCombat.load():localStorage.getItem('arydia-combat95');state=raw?B.validate(JSON.parse(raw),D.templates):B.defaults();const pref=window.AndroidCombat?.options97?.()||localStorage.getItem('arydia-combat97-options');if(pref){const o=JSON.parse(pref);options={hitStyle:o.hitStyle==='scar'?'scar':'cube',tilt:false,haptics:o.haptics!==false,sound:o.sound!==false,trajectories:o.trajectories===true,viewVersion:105};}}catch(e){loadError=e;state=B.defaults();}
 function toast(message){$('toast').textContent=message;$('toast').classList.add('on');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('on'),2500);}
@@ -53,8 +58,83 @@ function show(){page='field';layoutScene();updateChrome();}
 function renderAttacks(){}
 function enemyEntry(){modal('添加敌人',`<p>输入实体卡上的敌人编号，加入前隐藏卡名和卡面。</p><form class="enemy-entry" id="numeric-entry"><input id="numeric-code" inputmode="numeric" autocomplete="off" aria-label="敌人编号" placeholder="敌人编号，例如 16"><button class="primary">查找</button></form><div id="enemy-suggestions" class="enemy-suggestions"></div><p id="numeric-error" class="error"></p>`,()=>{const q=$('numeric-code');q.oninput=()=>{const code=q.value.trim().replace(/^敌人\s*[-－]?\s*/,'');$('enemy-suggestions').innerHTML=/^\d+$/.test(code)?D.enemies.filter(e=>e.id===String(+code)).map(e=>`<button data-enemy="${E(e.id)}">敌人-${E(e.id)}<small>${E(e.quantity||'')}${e.quantity?' 个':''}${e.size?' · '+E(e.size):''}</small></button>`).join(''):'';};$('numeric-entry').onsubmit=e=>{e.preventDefault();findEnemy(q.value,'numeric-error');};q.focus();});}
 function findEnemy(value,errorId){const code=value.trim().replace(/^敌人\s*[-－]?\s*/,'');if(/^\d+$/.test(code)&&D.enemies.some(e=>e.id===String(+code))){chooseEnemy(String(+code));return true;}$(errorId).textContent='请输入已收录的敌人编号';return false;}
-function chooseEnemy(id){const ts=D.templates.filter(t=>t.cardId==='FOE-'+id),primary=ts.some(t=>!t.reference&&!t.scene);modal('敌人-'+id,`<p>选择本场使用的实体卡面，各自保留受伤和护甲记录。</p>${ts.length>1?'<div class="card-choices">'+ts.map((t,i)=>`<label><input type="checkbox" data-template="${E(t.key)}" ${!t.reference&&!t.scene||!primary&&i===0?'checked':''}><span>${E(t.sceneLabel||(t.reference?'参考卡面':t.variant+'号 · '+t.name))}</span></label>`).join('')+'</div>':''}<button id="join" class="primary wide-button">加入本场</button><p id="join-error" class="error"></p>`,()=>{$('join').onclick=async()=>{const picked=ts.length===1?ts:ts.filter(t=>[...document.querySelectorAll('[data-template]:checked')].some(x=>x.dataset.template===t.key));if(!picked.length){$('join-error').textContent='请至少选择一张卡面';return;}if(state.foes.length+picked.length>24){$('join-error').textContent='本场最多记录24个敌人';return;}await Promise.all(picked.map(t=>Promise.all([warmSprite(t.image),t.repair?warmSprite(t.repair.file):Promise.resolve()])));if(await mutate(s=>{const added=picked.map(t=>B.instance(t,t.variant));s.foes.push(...added);s.foes.sort((a,b)=>a.index-b.index);s.selected=s.foes.findIndex(f=>f.id===added[0].id);})){close();scene='focus';show('field');cameraGoal={x:0,y:0,z:1};reconcileCards();haptic();}};},!$('modal').hidden);}
-function roster(){modal('本场敌人',state.foes.map((f,i)=>`<div class="roster-row"><button class="selection" data-focus="${i}"><b>${E(template(f).name)}</b><small>${E(template(f).cardId.replace('FOE','敌人'))} · ${B.woundCount(template(f),f)}/${template(f).nodes.filter(B.hasWound).length}处受伤</small></button><button class="remove" data-remove="${E(f.id)}">移出</button></div>`).join('')+(state.foes.length?'<button id="end-battle" class="wide-button">结束本场战斗</button>':'<p>尚未加入敌人</p>'),()=>{document.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{close();focusEnemy(+b.dataset.focus);});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const f=state.foes.find(x=>x.id===b.dataset.remove);modal('移出敌人',`<p>移出 ${E(template(f).name)} 及其本场损伤记录？其他敌人保持原样。</p><div class="confirm-actions"><button id="keep-enemy">保留</button><button id="remove-enemy" class="primary">移出</button></div>`,()=>{$('keep-enemy').onclick=modalBack;$('remove-enemy').onclick=async()=>{if(await mutate(s=>{const focus=s.foes[s.selected]?.id;s.foes=s.foes.filter(x=>x.id!==f.id);const retained=s.foes.findIndex(x=>x.id===focus);s.selected=retained>=0?retained:Math.max(0,Math.min(s.selected,s.foes.length-1));})){reconcileCards();roster();}};},true);});if($('end-battle'))$('end-battle').onclick=()=>modal('结束本场战斗','<p>移出本场所有敌人及损伤记录。</p><div class="confirm-actions"><button id="keep-battle">继续战斗</button><button id="clear-battle" class="primary">结束本场</button></div>',()=>{$('keep-battle').onclick=modalBack;$('clear-battle').onclick=async()=>{if(await mutate(s=>{s.foes=[];s.selected=0;})){scene='overview';close();reconcileCards();}};},true);});}
+function chooseEnemy(id){
+ const gridId=id==='14'?'13':id,ts=D.templates.filter(t=>t.cardId==='FOE-'+gridId);
+ const kel=id==='722',primary=ts.some(t=>!t.reference&&!t.scene);
+ const currentGrids=kel?kelGrids(state.foes):[];
+ const complete=kel&&ts.every(t=>currentGrids.some(f=>f.template===t.key));
+ const intro=kel?'凯尔，狂野法师。四张网格随同一名敌人加入。':id==='14'?'狂暴鬼獠使用鬼獠的网格卡，加入后可查看14号 AI 卡。':'选择本场使用的实体卡面，各自保留受伤和护甲记录。';
+ const choices=ts.length>1&&!kel?'<div class="card-choices">'+ts.map((t,i)=>`<label><input type="checkbox" data-template="${E(t.key)}" ${!t.reference&&!t.scene||!primary&&i===0?'checked':''}><span>${E(t.sceneLabel||(t.reference?'参考卡面':t.variant+'号 · '+t.name))}</span></label>`).join('')+'</div>':'';
+ modal('敌人-'+id,`<p>${intro}</p>${choices}<button id="join" class="primary wide-button">${complete?'查看本场网格':'加入本场'}</button><p id="join-error" class="error"></p>`,()=>{
+  const join=$('join');
+  join.onclick=async()=>{
+   const picked=kel||ts.length===1?ts:ts.filter(t=>[...document.querySelectorAll('[data-template]:checked')].some(x=>x.dataset.template===t.key));
+   if(!picked.length){$('join-error').textContent='请至少选择一张卡面';return;}
+   join.disabled=true;
+   await Promise.all(picked.flatMap(t=>t.repair?[warmSprite(t.image),warmSprite(t.repair.file)]:[warmSprite(t.image)]));
+   if(!join.isConnected||$('modal').hidden)return;
+   const needed=kel?picked.filter(t=>!state.foes.some(f=>f.template===t.key)):picked;
+   if(needed.length+state.foes.length>24){
+    $('join-error').textContent='本场最多记录24张网格卡';
+    join.disabled=false;
+    return;
+   }
+   if(!needed.length){
+    close();
+    focusEnemy(state.foes.findIndex(f=>f.template===picked[0].key));
+    return;
+   }
+   if(await mutate(s=>{
+    const added=needed.map(t=>B.instance(t,t.variant));
+    s.foes.push(...added);
+    s.foes.sort((a,b)=>a.index-b.index);
+    s.selected=s.foes.findIndex(f=>kel?f.template===picked[0].key:f.id===added[0].id);
+   })){
+    close();scene='focus';show('field');cameraGoal={x:0,y:0,z:1};reconcileCards();haptic();
+    if(id==='14')enemyAI('action','14');
+   }else join.disabled=false;
+  };
+ },!$('modal').hidden);
+}
+function roster(){
+ const grids=kelGrids(state.foes);
+ const selectGrid=(f,i)=>{
+  const t=template(f),kel=isKelGrid(t);
+  return `<button class="selection" data-focus="${i}"><b>${E(kel?kelName(t)+' · '+kelLetter(t):t.name)}</b><small>${kel?'':E(t.cardId.replace('FOE','敌人'))+' · '}${B.woundCount(t,f)}/${t.nodes.filter(B.hasWound).length}处受伤</small></button>`;
+ };
+ const removeButton=f=>`<button class="remove" data-remove="${E(f.id)}">移出</button>`;
+ const rows=state.foes.map((f,i)=>{
+  if(!isKelGrid(template(f)))return `<div class="roster-row">${selectGrid(f,i)}${removeButton(f)}</div>`;
+  if(f!==grids[0])return '';
+  return `<section class="kel-roster"><div class="roster-row"><b>敌人-722 · 凯尔，狂野法师</b>${removeButton(f)}</div><div class="kel-roster-grids">${grids.map(grid=>selectGrid(grid,state.foes.indexOf(grid))).join('')}</div></section>`;
+ }).join('');
+ modal('本场敌人',rows?rows+'<button id="end-battle" class="wide-button">结束本场战斗</button>':'<p>尚未加入敌人</p>',()=>{
+  $('modal-body').querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{close();focusEnemy(+b.dataset.focus);});
+  $('modal-body').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+   const f=state.foes.find(x=>x.id===b.dataset.remove);
+   if(!f)return;
+   const kel=isKelGrid(template(f));
+   const message=kel?'移出凯尔和他的全部网格及损伤记录？':`移出 ${E(template(f).name)} 及其本场损伤记录？`;
+   modal('移出敌人',`<p>${message}</p><div class="confirm-actions"><button id="keep-enemy">保留</button><button id="remove-enemy" class="primary">移出</button></div>`,()=>{
+    $('keep-enemy').onclick=modalBack;
+    $('remove-enemy').onclick=async()=>{
+     if(await mutate(s=>{
+      const focus=s.foes[s.selected]?.id;
+      s.foes=s.foes.filter(x=>kel?!isKelGrid(template(x)):x.id!==f.id);
+      const retained=s.foes.findIndex(x=>x.id===focus);
+      s.selected=retained>=0?retained:Math.max(0,Math.min(s.selected,s.foes.length-1));
+     })){reconcileCards();roster();}
+    };
+   },true);
+  });
+  if($('end-battle'))$('end-battle').onclick=()=>modal('结束本场战斗','<p>移出本场所有敌人及损伤记录。</p><div class="confirm-actions"><button id="keep-battle">继续战斗</button><button id="clear-battle" class="primary">结束本场</button></div>',()=>{
+   $('keep-battle').onclick=modalBack;
+   $('clear-battle').onclick=async()=>{
+    if(await mutate(s=>{s.foes=[];s.selected=0;})){scene='overview';close();reconcileCards();}
+   };
+  },true);
+ });
+}
 
 function battleSettings(){modal('战斗设置',`<div class="battle-settings"><section class="setting-section"><h3>命中表现</h3><div class="setting-choices"><button data-style="cube" class="${options.hitStyle==='cube'?'selected':''}">${icon('cube')}<b>方块</b><small>半透明红色方块</small></button><button data-style="scar" class="${options.hitStyle==='scar'?'selected':''}">${icon('sword')}<b>斩击</b><small>刀光与暗红受损点</small></button></div></section><section class="setting-section"><label class="setting-line"><span>音效</span><button id="sound-setting" role="switch" aria-label="音效" aria-checked="${options.sound}"><span></span></button></label><label class="setting-line"><span>触感反馈</span><button id="haptic-setting" role="switch" aria-label="触感反馈" aria-checked="${options.haptics}"><span></span></button></label></section><section class="setting-section"><p>随意划过或点按命中点即可攻击。划过暴击标记会沿原卡箭头结算；在全部敌人视图中可双指缩放和移动。长按点位可修正状态。</p></section></div>`,()=>{document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{options.hitStyle=b.dataset.style;optionsSave();paintAll();battleSettings();playCue('hit',{index:0,before:0});haptic();});$('sound-setting').onclick=()=>{options.sound=!options.sound;optionsSave();$('sound-setting').setAttribute('aria-checked',options.sound);if(audioBus)audioBus.gain.setTargetAtTime(options.sound?.28:0,audioContext.currentTime,.015);if(options.sound){unlockAudio();playCue('select');}};$('haptic-setting').onclick=()=>{options.haptics=!options.haptics;optionsSave();$('haptic-setting').setAttribute('aria-checked',options.haptics);haptic();};});}
 function updateCardActions(){
@@ -87,6 +167,13 @@ function updateCardActions(){
    note=spiritOverride===f.id?'释放已生效 · 本次攻击可命中':'灵体免疫';
    actions=button('spiritOverride',spiritOverride===f.id?'取消':'宝珠释放');
   }else if(effects?.phase==='revived'&&!B.defeated(t,f))note='不灭已触发 · 1 个力量标记';
+  if(isKelGrid(t)){
+   actions=button('kelRules','分身规则');
+   const body=kelGrids(state.foes).find(grid=>template(grid).epicLabel.letter==='X');
+   if(body&&B.defeated(template(body),body))note='凯尔本体已击败 · 战斗结束';
+   else if(B.defeated(t,f))note=kelName(t)+'已击败 · 移除实体威胁牌 '+kelLetter(t);
+   else note='按实体威胁牌的字母切换';
+  }
   const lettering=B.cardFace(t,f).textOverlay;
   if(lettering?.note||lettering?.labels?.length)actions+=button('cardNote','卡面提示');
  }
@@ -95,11 +182,13 @@ function updateCardActions(){
  box.hidden=!html;
 }
 function updateChrome(){
- $('count').textContent=state.foes.length+' 名敌人';$('enemy-ai').disabled=!state.foes.length;$('empty').hidden=!!state.foes.length;
+ const grids=kelGrids(state.foes).length;
+ $('count').textContent=(state.foes.length-Math.max(0,grids-1))+' 名敌人';$('enemy-ai').disabled=!state.foes.length;$('empty').hidden=!!state.foes.length;
+ $('enemy-strip').setAttribute('aria-label',grids?'切换敌人或凯尔网格':'敌人顺位，点击切换');
  for(const id of ['enemy-strip','focus-tools','scene-hint'])$(id).hidden=!state.foes.length;
  $('stage-view-tools').hidden=scene!=='overview'||state.foes.length<2;$('show-overview').hidden=state.foes.length<2;
  $('undo').disabled=!current()?.history?.length||pending||!!gesture;
- $('undo').setAttribute('aria-label','撤回当前敌人的上次攻击');$('stage').classList.toggle('is-focus',scene==='focus');
+ $('undo').setAttribute('aria-label',isKelGrid(template(current()))?'撤回当前网格的上次攻击':'撤回当前敌人的上次攻击');$('stage').classList.toggle('is-focus',scene==='focus');
  $('show-overview').setAttribute('aria-pressed',scene==='overview');$('scene-hint').textContent=lastSummary;
  updateCardActions();
 }
@@ -120,6 +209,13 @@ async function performCardAction(id,action,value){
 $('card-actions').addEventListener('click',event=>{
  const action=event.target.closest('button')?.dataset.cardAction,f=current();
  if(!action||!f||pending||draining)return;
+ if(action==='kelRules'){
+  modal('冰幻分身 · 敌人-722',`<p>对凯尔掷完攻击骰，或确定技能直接造成伤害后，抽一张实体威胁-689。按抽到的字母切换网格，然后在这张网格上结算伤害。</p>
+   <dl class="kel-letters"><dt>X</dt><dd>凯尔本体</dd><dt>K</dt><dd>冰幻分身 1 号</dd><dt>L / M</dt><dd>冰幻分身 2 号</dd><dt>Y / Z</dt><dd>冰幻分身苏菲</dd></dl>
+   <p>分身被击败时，移除对应字母的所有实体牌。击败本体即结束战斗。暴风雪为每个存活分身治疗 2。</p>
+   <p>首领和杂兵威胁均可激活凯尔。「所有敌人」只激活他一次。</p>`);
+  return;
+ }
  if(action==='cardNote'){
   const overlay=B.cardFace(template(f),f).textOverlay;
   const labels=(overlay?.labels||[]).map(label=>label.text);
@@ -237,7 +333,7 @@ function repairedPoint(t,n,m,index,uid){
  const weak=n.weak||n.kind==='weak';
  // The scan of an armored weak point has a red center but no complete silver rim.
  // Clear the entire old symbol and use the original, unarmored weak-point sprite.
- const keep=m===0&&!weak&&B.hasWound(n)&&B.initialMark(n)<=1,hole=id+'_inner';
+ const keep=tile.keepCenter!==false&&m===0&&!weak&&B.hasWound(n)&&B.initialMark(n)<=1,hole=id+'_inner';
  const bareWeak=weak?t.nodes.findIndex(point=>(point.weak||point.kind==='weak')&&B.hasWound(point)&&B.initialMark(point)===0):-1;
  const inner=weak?(t.repair.tiles[bareWeak]?.inner??Math.max(tile.inner,n.r*t.width)):tile.inner;
  const holeMask=keep?`<mask id="${hole}" maskUnits="userSpaceOnUse" x="${tile.left}" y="${tile.top}" width="${tile.width}" height="${tile.height}"><rect x="${tile.left}" y="${tile.top}" width="${tile.width}" height="${tile.height}" fill="white"/><circle cx="${x}" cy="${y}" r="${inner}" fill="black"/></mask>`:'';
@@ -300,7 +396,23 @@ function paintAll(){
   card.querySelector('.overlay').innerHTML=out;motionStats.overlayWrites++;card.classList.toggle('is-defeated',B.defeated(t,{...f,marks:actual}));card.classList.toggle('is-selected',selected);card.classList.toggle('is-forecast',!!predicted);renderPointTokens(card,face,trackPreview?actual:marks,f.id);
  });
 }
-function updateThumbnails(){const strip=$('enemy-strip'),ids=state.foes.map(f=>f.id).join(',');if(strip.dataset.ids!==ids){strip.dataset.ids=ids;strip.innerHTML=state.foes.map((f,i)=>`<button class="enemy-code" data-focus="${i}" data-id="${E(f.id)}" style="--foe-tone:${template(f).tone||'#b5aca0'}" aria-label="顺位${f.index}，${E(template(f).cardId.replace('FOE','敌人'))} ${E(template(f).name)}">${f.index}</button>`).join('');}strip.querySelectorAll('[data-focus]').forEach((b,i)=>{b.classList.toggle('selected',i===state.selected);b.setAttribute('aria-pressed',i===state.selected);b.classList.toggle('is-defeated',B.defeated(template(state.foes[i]),state.foes[i]));});}
+function updateThumbnails(){
+ const strip=$('enemy-strip'),ids=state.foes.map(f=>f.id).join(',');
+ if(strip.dataset.ids!==ids){
+  strip.dataset.ids=ids;
+  strip.innerHTML=state.foes.map((f,i)=>{
+   const t=template(f),kel=isKelGrid(t);
+   const label=kel?`${t.name}，${kelLetter(t)}`:`顺位${f.index}，${t.cardId.replace('FOE','敌人')} ${t.name}`;
+   const content=kel?`<span>${E(kelLetter(t))}</span><small>${E(kelName(t))}</small>`:f.index;
+   return `<button class="enemy-code${kel?' kel-grid':''}" data-focus="${i}" data-id="${E(f.id)}" style="--foe-tone:${t.tone||'#b5aca0'}" aria-label="${E(label)}">${content}</button>`;
+  }).join('');
+ }
+ strip.querySelectorAll('[data-focus]').forEach((b,i)=>{
+  b.classList.toggle('selected',i===state.selected);
+  b.setAttribute('aria-pressed',i===state.selected);
+  b.classList.toggle('is-defeated',B.defeated(template(state.foes[i]),state.foes[i]));
+ });
+}
 function layoutScene(){
  if(page!=='field'||closed)return;const w=$('stage').clientWidth,h=$('stage').clientHeight,n=state.foes.length;if(w<2||h<2)return;
  const gap=18,pad=16;let cols=1,L=0;
@@ -447,17 +559,18 @@ function aiTarget(value){
  return `<span class="ai-target">${AI_SYMBOLS['target_'+value]||''}<span>${E(words[value]||value)}</span></span>`;
 }
 function aiTrait(text){const i=text.indexOf('：');return i>0&&i<14?`<p><strong>${E(text.slice(0,i+1))}</strong>${aiText(text.slice(i+1))}</p>`:`<p>${aiText(text)}</p>`;}
-function enemyAI(tab='action'){
- const f=current(),t=template(f);if(!t)return;const id=t.cardId.replace('FOE-',''),data=window.COMBAT_AI?.[id];
+function enemyAI(tab='action',cardId=null){
+ const f=current(),t=template(f);if(!t)return;const id=cardId||t.cardId.replace('FOE-',''),data=window.COMBAT_AI?.[id];
  if(!data){toast('这个敌人的AI卡暂未收录');return;}
  const classes=(data.classes||[]).map(v=>`<span class="ai-class" role="listitem" data-class="${E(v)}">${E(v==='首领'?'BOSS':v)}</span>`).join('');
- const heading=`<div class="ai-heading"><div class="ai-identity"><small>敌人-${E(id)}</small><h3>${E(t.name)}</h3></div>${classes?`<div class="ai-classes" role="list" aria-label="敌人类别">${classes}</div>`:''}</div>`;
+ const heading=`<div class="ai-heading"><div class="ai-identity"><small>敌人-${E(id)}</small><h3>${E(data.name||t.name)}</h3></div>${classes?`<div class="ai-classes" role="list" aria-label="敌人类别">${classes}</div>`:''}</div>`;
+ const variants=t.cardId==='FOE-13'?`<div class="ai-tabs" aria-label="鬼獠 AI 卡版本">${['13','14'].map(key=>`<button data-ai-card="${key}" aria-pressed="${id===key}">${key==='13'?'13 · 鬼獠':'14 · 狂暴鬼獠'}</button>`).join('')}</div>`:'';
  const tabs=`<div class="ai-tabs" role="tablist" aria-label="AI卡内容"><button id="ai-action" role="tab" aria-selected="${tab==='action'}">AI 卡</button><button id="ai-faq" role="tab" aria-selected="${tab==='faq'}">常见问答${data.faq.length?' · '+data.faq.length:''}</button></div>`;
  const behaviors=data.behaviors.length?`<div class="ai-behavior-scroll"><table class="ai-behaviors"><thead><tr><th>威胁</th><th>目标</th><th>移动</th><th>行动</th></tr></thead><tbody>${data.behaviors.map(([threat,target,move,action])=>`<tr><td><b>${E(threat)}</b></td><td>${aiTarget(target)}</td><td>${move===null?'—':`<b>${E(move)}</b>${AI_SYMBOLS.move}`}</td><td>${aiText(action)}</td></tr>`).join('')}</tbody></table></div>`:'';
  const abilities=data.abilities.map(a=>`<article class="ai-ability"><h3>${a.die?AI_SYMBOLS['die_'+a.die]:''}${E(a.name)}${a.attackType?`<span class="ai-attack-type">${AI_SYMBOLS[a.attackType]}<small>${AI_NAMES[a.attackType]}</small></span>`:''}</h3><div class="ai-ability-content ${a.grid?'has-range':''}"><div>${aiText(a.body)}</div>${aiGrid(a)}</div></article>`).join('');
  const action=behaviors+(data.traits?.length?`<section class="ai-traits">${data.traits.map(aiTrait).join('')}</section>`:'')+abilities+(data.weak?`<section class="ai-weak"><h3>${AI_SYMBOLS.hp_target}弱点效果</h3><p>${aiText(data.weak)}</p></section>`:'')+(data.reward?`<section class="ai-reward"><h3>战斗奖励</h3><p>${aiText(data.reward)}</p></section>`:'')+(data.original?`<details class="ai-original"><summary>英文原卡图示对照</summary><img src="${E(data.original)}" alt="对应英文原卡，供核对图示和数值" loading="lazy"></details>`:'');
  const body=tab==='faq'?(data.faq.length?data.faq.map(q=>`<article class="ai-qa"><h3 class="ai-question">${aiText(q.question)}</h3><div class="ai-answer">${aiText(q.answer)}</div></article>`).join(''):'<p>这张敌人卡没有印刷专属问答。</p>'):action;
- modal('敌人 AI 卡',`<div class="enemy-ai-reader">${heading}${tabs}${body}</div>`,()=>{$('ai-action').onclick=()=>enemyAI('action');$('ai-faq').onclick=()=>enemyAI('faq');$('modal-body').scrollTop=0;});
+ modal('敌人 AI 卡',`<div class="enemy-ai-reader">${heading}${variants}${tabs}${body}</div>`,()=>{$('ai-action').onclick=()=>enemyAI('action',id);$('ai-faq').onclick=()=>enemyAI('faq',id);document.querySelectorAll('[data-ai-card]').forEach(button=>button.onclick=()=>enemyAI(tab,button.dataset.aiCard));$('modal-body').scrollTop=0;});
 }
 
 let bladePoints=[],bladeFrame=0,actionQueue=[],draining=false,lastSummary='',summaryTimer=0;

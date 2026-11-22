@@ -38,7 +38,7 @@
           "workbookText": "“诚寻敢于放手一‘湿’的冒险者！友人托我将他的钓竿转交一位配得上它的人。来飞鱼旅店找我。”——格伦\n旅行前往岩誓村。\n当与人物-9 相邻时，抽取事件-74。\n来了便知真假！"
         }
       ],
-      "search": "传奇垂钓\n“诚寻敢于放手一‘湿’的冒险者！友人托我将他的钓竿转交一位配得上它的人。来飞鱼旅店找我。”——格伦\n旅行前往岩誓村。\n当与人物-9 相邻时，抽取事件-74。\n来了便知真假！",
+      "search": "“诚寻敢于放手一‘湿’的冒险者！友人托我将他的钓竿转交一位配得上它的人。来飞鱼旅店找我。”——格伦\n旅行前往岩誓村。\n当与人物-9 相邻时，抽取事件-74。\n来了便知真假！",
       "workbookRows": []
     },
     {
@@ -70,15 +70,17 @@
             },
             {
               "kind": "map_scan",
-              "asset": "cards/fishing/evt-74a-a.webp",
+              "asset": "cards/fishing/dwarf-redrawn138.webp",
               "box": [
                 0,
                 0,
-                289,
-                230
+                1406,
+                1119
               ],
+              "transparentArt": true,
+              "displayWidthDp": 200,
               "card": "事件-74",
-              "text": "事件-74"
+              "text": "挚友的请求"
             }
           ],
           "source": "fishing/EVT-74A/front",
@@ -330,15 +332,17 @@
             },
             {
               "kind": "map_scan",
-              "asset": "cards/fishing/evt-78a-a.webp",
+              "asset": "cards/fishing/bird-redrawn138.webp",
               "box": [
                 0,
                 0,
-                554,
-                434
+                1440,
+                960
               ],
+              "transparentArt": true,
+              "displayWidthDp": 340,
               "card": "事件-78",
-              "text": "事件-78"
+              "text": "唤鸟"
             }
           ],
           "source": "fishing/EVT-78A/front",
@@ -476,37 +480,43 @@
             },
             {
               "kind": "body",
-              "text": "垂钓－行动。费用为1{cube}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！"
+              "text": "垂钓－行动。费用为1{marker}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！"
             },
             {
               "kind": "body",
-              "text": "休息时刷新{cube}。"
+              "text": "休息时刷新{marker}。"
             },
             {
               "kind": "body",
               "text": "常见问题解答：当你不确定能不能钓，先钓下试试！"
             },
             {
+              "kind": "body",
+              "text": "使用格：{refresh_rest}　{refresh_rest}　{refresh_rest}"
+            },
+            {
               "kind": "map_scan",
-              "asset": "cards/fishing/key-144a-b.webp",
+              "asset": "cards/fishing/rod-redrawn138.webp",
               "box": [
                 0,
                 0,
-                289,
-                581
+                850,
+                1700
               ],
+              "transparentArt": true,
+              "displayWidthDp": 180,
               "card": "键钥-144",
-              "text": "键钥-144"
+              "text": "钓竿"
             }
           ],
           "source": "fishing/KEY-144A/back",
           "physicalSide": "back",
           "label": "背面",
           "proofread": true,
-          "workbookText": "本物品处于团队的背包中。仅用本卡来表示该物品（没有物品板块）。任意流放者可以使用它。\n垂钓－行动。费用为1{cube}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！\n休息时刷新{cube}。\n常见问题解答：当你不确定能不能钓，先钓下试试！"
+          "workbookText": "本物品处于团队的背包中。仅用本卡来表示该物品（没有物品板块）。任意流放者可以使用它。\n垂钓－行动。费用为1{marker}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！\n休息时刷新{marker}。\n常见问题解答：当你不确定能不能钓，先钓下试试！\n使用格：{refresh_rest}　{refresh_rest}　{refresh_rest}"
         }
       ],
-      "search": "这是一根做工精美的柳树钓竿，是你从岩誓村的格伦那里得到的。他受朋友鲁多所托将这根钓竿转交给你，鲁多的愿望是有人能接过这根钓竿，将这份热爱传承下去。\n此物品规则详见背面。将此卡牌保留在团队背包中。\n此物品不可出售。\n本物品处于团队的背包中。仅用本卡来表示该物品（没有物品板块）。任意流放者可以使用它。\n垂钓－行动。费用为1{cube}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！\n休息时刷新{cube}。\n常见问题解答：当你不确定能不能钓，先钓下试试！",
+      "search": "这是一根做工精美的柳树钓竿，是你从岩誓村的格伦那里得到的。他受朋友鲁多所托将这根钓竿转交给你，鲁多的愿望是有人能接过这根钓竿，将这份热爱传承下去。\n此物品规则详见背面。将此卡牌保留在团队背包中。\n此物品不可出售。\n本物品处于团队的背包中。仅用本卡来表示该物品（没有物品板块）。任意流放者可以使用它。\n垂钓－行动。费用为1{marker}。非战斗状态时，如果地图插画显示3个或更多连续的水域方格，当与水域相邻时，抽取第一张与你的地图标识匹配的鱼类！\n休息时刷新{marker}。\n常见问题解答：当你不确定能不能钓，先钓下试试！\n使用格：{refresh_rest}　{refresh_rest}　{refresh_rest}",
       "workbookRows": []
     },
     {
@@ -557,6 +567,20 @@
             {
               "kind": "body",
               "text": "常见问题解答：这些物品在使用时视为处于你的腰带。处于肩甲袋上的磨损指示物不会影响装备的腰带物品。"
+            },
+            {
+              "kind": "map_scan",
+              "asset": "cards/fishing/bag-redrawn138.webp",
+              "box": [
+                0,
+                0,
+                1440,
+                960
+              ],
+              "transparentArt": true,
+              "displayWidthDp": 300,
+              "card": "键钥-145",
+              "text": "肩甲袋"
             }
           ],
           "source": "fishing/KEY-145A/back",
@@ -612,25 +636,39 @@
             },
             {
               "kind": "body",
-              "text": "吹哨－行动。费用为1{cube}。当处于世界地图时，抽取事件-78。"
+              "text": "吹哨－行动。费用为1{marker}。当处于世界地图时，抽取事件-78。"
             },
             {
               "kind": "body",
-              "text": "休息时刷新{cube}。"
+              "text": "休息时刷新{marker}。"
             },
             {
               "kind": "body",
               "text": "常见问题解答：你不能在进入地点后使用此物品。"
+            },
+            {
+              "kind": "map_scan",
+              "asset": "cards/fishing/whistle-redrawn138.webp",
+              "box": [
+                0,
+                0,
+                1440,
+                960
+              ],
+              "transparentArt": true,
+              "displayWidthDp": 270,
+              "card": "键钥-146",
+              "text": "鸟哨"
             }
           ],
           "source": "fishing/KEY-146A/back",
           "physicalSide": "back",
           "label": "背面",
           "proofread": true,
-          "workbookText": "此为通用物品，任何流放者均可使用。装备此物品时可获得以下能力。\n吹哨－行动。费用为1{cube}。当处于世界地图时，抽取事件-78。\n休息时刷新{cube}。\n常见问题解答：你不能在进入地点后使用此物品。"
+          "workbookText": "此为通用物品，任何流放者均可使用。装备此物品时可获得以下能力。\n吹哨－行动。费用为1{marker}。当处于世界地图时，抽取事件-78。\n休息时刷新{marker}。\n常见问题解答：你不能在进入地点后使用此物品。"
         }
       ],
-      "search": "你发现了一张瓶中的字条，解开了上面的线索，并由此找到了这只哨子。它由木头制成，被雕刻成鸟儿的模样，你不禁好奇吹哨会发生什么？\n获得物品 板块-垂钓2（位于传奇垂钓的一个迷你板块包内）。此物品规则详见背面。将此卡牌保留在团队背包中。\n此物品不可出售。\n此为通用物品，任何流放者均可使用。装备此物品时可获得以下能力。\n吹哨－行动。费用为1{cube}。当处于世界地图时，抽取事件-78。\n休息时刷新{cube}。\n常见问题解答：你不能在进入地点后使用此物品。",
+      "search": "你发现了一张瓶中的字条，解开了上面的线索，并由此找到了这只哨子。它由木头制成，被雕刻成鸟儿的模样，你不禁好奇吹哨会发生什么？\n获得物品 板块-垂钓2（位于传奇垂钓的一个迷你板块包内）。此物品规则详见背面。将此卡牌保留在团队背包中。\n此物品不可出售。\n此为通用物品，任何流放者均可使用。装备此物品时可获得以下能力。\n吹哨－行动。费用为1{marker}。当处于世界地图时，抽取事件-78。\n休息时刷新{marker}。\n常见问题解答：你不能在进入地点后使用此物品。",
       "workbookRows": []
     },
     {
@@ -685,6 +723,20 @@
             {
               "kind": "body",
               "text": "问：我可以针对一次攻击支付多个磨损指示物，从而获得更多防御和连击吗？\n答：不能，针对每次攻击你只能移除1个磨损指示物。"
+            },
+            {
+              "kind": "map_scan",
+              "asset": "cards/fishing/gem-redrawn138.webp",
+              "box": [
+                0,
+                0,
+                1312,
+                1199
+              ],
+              "transparentArt": true,
+              "displayWidthDp": 220,
+              "card": "键钥-147",
+              "text": "发光钻石"
             }
           ],
           "source": "fishing/KEY-147A/back",
@@ -2697,15 +2749,15 @@
           "blocks": [
             {
               "kind": "map_scan",
-              "asset": "cards/fishing/fish-24-redrawn.webp",
+              "asset": "cards/fishing/fish-24-restored.webp",
               "box": [
                 0,
                 0,
-                1536,
-                948
+                1632,
+                964
               ],
               "card": "骑鳗龙虾（Eel-Riding Lobster）",
-              "text": "骑鳗龙虾（Eel-Riding Lobster）插画",
+              "text": "骑鳗龙虾（Eel-Riding Lobster）高清抠图",
               "transparentArt": true
             },
             {

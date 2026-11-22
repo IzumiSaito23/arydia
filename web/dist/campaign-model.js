@@ -19,8 +19,14 @@ function searchIdentity(card,digits,letter,code){return card.references.some(ref
 function searchHint(query){const raw=String(query||'').normalize('NFKC').trim();return /^\d+[A-E]?$/i.test(raw)?'按完整编号匹配，不匹配正文中的数字。':searchFold(raw).length===1?'单字仅匹配名称与关键词；查找正文请输入两个字以上。':'';}
 function searchCards(cards,meta,query,category=''){
  const raw=String(query||'').normalize('NFKC').trim(),allowed=card=>!category||card.category===category;if(!raw)return cards.filter(allowed);
+ const folded=searchFold(raw);
+ if(folded==='史诗狩猎'||folded==='epichunt'){
+  const order=['参考','委托','事件','敌人'];
+  return order.flatMap(type=>cards.filter(c=>allowed(c)&&c.expansion==='史诗狩猎'&&c.category===type));
+ }
  const numeric=/^(\d+)([A-E]?)$/i.exec(raw);if(numeric)return cards.filter(c=>allowed(c)&&searchIdentity(c,numeric[1],numeric[2].toUpperCase()));
  const typed=/^([A-Z]+)-(\d+)([A-E]?)$/.exec(identifier(raw));if(typed)return cards.filter(c=>allowed(c)&&searchIdentity(c,typed[2],typed[3],typed[1]));
+ const direct=exact(cards,raw).filter(allowed);if(direct.length)return direct;
  const categoryEntry=Object.entries(codes).find(([name,code])=>name===raw||code===raw.toUpperCase());if(categoryEntry)return cards.filter(c=>allowed(c)&&c.category===categoryEntry[0]);
  const terms=raw.split(/\s+/).map(searchFold).filter(Boolean);if(!terms.length)return [];const whole=terms.join(''),bodyAllowed=terms.every(term=>term.length>=2);
  let entries=searchIndexes.get(cards);if(!entries){entries=cards.map(card=>({card,names:[card.title,...card.faces.map(face=>face.title)].map(searchFold).filter(Boolean),keywords:(meta[card.key]?.keywords||[]).map(searchFold),body:searchFold(card.faces.map(face=>face.workbookText||'').join('\n'))}));searchIndexes.set(cards,entries);}
