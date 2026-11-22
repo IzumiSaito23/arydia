@@ -31,8 +31,21 @@ function validateEffects(t,value){
 function normalizeAttack(w){for(let i=1;i<w.nodes.length;i++)w.nodes[i].tier=Math.max(w.nodes[i].tier,w.nodes[w.nodes[i].parent].tier);return w;}
 function setTier(w,index,tier){if(!index)return false;const before=w.nodes.map(n=>n.tier),n=w.nodes[index];n.tier=Math.max(w.nodes[n.parent].tier,Math.min(2,Math.max(0,tier)));normalizeAttack(w);return w.nodes.some((n,i)=>n.tier!==before[i]);}
 function depths(w){const d=[];w.nodes.forEach((n,i)=>d.push(i?d[n.parent]+1:0));return d;}
+function repairPrintedArmor(save){
+ if(!save||save.version===1||!Array.isArray(save.foes))return;
+ for(const foe of save.foes){
+  const correction={'FOE-155-25-60':[9,3,1],'FOE-164-24-3':[10,1,0],'FOE-130-25-45':[4,1,0]}[foe.template];
+  if(!correction)continue;
+  const [point,before,after]=correction;
+  const replace=marks=>{if(Array.isArray(marks)&&marks[point]===before)marks[point]=after;};
+  replace(foe.marks);
+  if(Array.isArray(foe.history))foe.history.forEach(entry=>replace(Array.isArray(entry)?entry:entry?.marks));
+ }
+}
 function validate(raw,catalog){
  need(raw&&[1,2,3].includes(raw.version));const source=C(raw),v=source.version;
+ repairPrintedArmor(source);
+ if(Array.isArray(source.undo))source.undo.forEach(repairPrintedArmor);
  const base=Old.validate({...source,version:Math.min(v,2),undo:[]},catalog);
  for(const f of base.foes){
   const t=catalog.find(t=>t.key===f.template),original=source.foes.find(x=>x.id===f.id);
