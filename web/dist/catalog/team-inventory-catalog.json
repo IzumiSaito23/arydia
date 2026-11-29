@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "sourceSha256": "6a9fd38f860254183167738975a81f5201940ddf1ba81a3cc1ef07b35db09100",
+  "policy": "Exact trigger phrases following explicit source instructions only. Image triggers remain image triggers. Coin IDs use direct existing EVT-to-SQL relationships crosschecked with printed IDs; no START links or story inference. Source workbook and card text unchanged.",
+  "cards": {
+    "book65-b46969d5a4616384": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 1,
+      "reference": "EVT-6",
+      "display": "事件-6 · A"
+    },
+    "book65-4539a11aa11a13ac": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 3,
+      "reference": "EVT-9",
+      "display": "事件-9 · A"
+    },
+    "book65-5a3a9c6d22573555": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 4,
+      "reference": "EVT-17",
+      "display": "事件-17 · A"
+    },
+    "book65-d19c3b1bf8784d4f": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 5,
+      "reference": "EVT-26",
+      "display": "事件-26 · A"
+    },
+    "book65-c56e155f2fb322b0": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 6,
+      "reference": "EVT-27",
+      "display": "事件-27 · A"
+    },
+    "book65-0a5f26c247dba0a3": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 7,
+      "reference": "EVT-31",
+      "display": "事件-31 · A"
+    },
+    "book65-53ab376bc477165f": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 8,
+      "reference": "EVT-40",
+      "display": "事件-40 · A"
+    },
+    "book65-47fe3cde50e16141": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 8,
+      "reference": "EVT-42",
+      "display": "事件-42 · A"
+    },
+    "book65-07d42f27119c5b73": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 9,
+      "reference": "EVT-53",
+      "display": "事件-53 · A"
+    },
+    "book65-8795a3ddef82eb92": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 11,
+      "reference": "EVT-59",
+      "display": "事件-59 · A"
+    },
+    "book65-d74d6493aaf54fb3": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 32,
+      "reference": "EVT-67",
+      "display": "事件-67 · A"
+    },
+    "book65-251dfb6f8cc812d2": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 10,
+      "reference": "EVT-73",
+      "display": "事件-73 · A"
+    },
+    "book65-200c562576781e71": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 13,
+      "reference": "EVT-87",
+      "display": "事件-87 · A"
+    },
+    "book65-feaca01593b8d095": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 12,
+      "reference": "EVT-98",
+      "display": "事件-98 · A"
+    },
+    "book65-1bd8720e189c80f8": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 12,
+      "reference": "EVT-99",
+      "display": "事件-99 · A"
+    },
+    "book65-d3c59df1137a7841": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 15,
+      "reference": "EVT-115",
+      "display": "事件-115 · A"
+    },
+    "book65-b72404bcb9bc654e": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 17,
+      "reference": "EVT-118",
+      "display": "事件-118 · A"
+    },
+    "book65-ad82d2d4afea70b3": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 18,
+      "reference": "EVT-119",
+      "display": "事件-119 · A"
+    },
+    "book65-04242058e5856be1": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 19,
+      "reference": "EVT-120",
+      "display": "事件-120 · A"
+    },
+    "book65-4bfb7cc8543c31b2": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 20,
+      "reference": "EVT-156",
+      "display": "事件-156 · A"
+    },
+    "book65-7c3aa7b42b080a99": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 20,
+      "reference": "EVT-157",
+      "display": "事件-157 · A"
+    },
+    "book65-f72d5fb25b70f085": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 21,
+      "reference": "EVT-158",
+      "display": "事件-158 · A"
+    },
+    "book65-968da76c57850a7b": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 16,
+      "reference": "EVT-161",
+      "display": "事件-161 · A"
+    },
+    "book65-a0a277820b1051d3": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 22,
+      "reference": "EVT-168",
+      "display": "事件-168 · A"
+    },
+    "book65-31e85edf83aefeeb": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 22,
+      "reference": "EVT-171",
+      "display": "事件-171 · A"
+    },
+    "book65-83b01301f9fec8d3": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 23,
+      "reference": "EVT-178",
+      "display": "事件-178 · A"
+    },
+    "book65-b37e2364d1f2e74f": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 24,
+      "reference": "EVT-186",
+      "display": "事件-186 · A"
+    },
+    "book65-2944637a2a604dc7": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 25,
+      "reference": "EVT-189",
+      "display": "事件-189 · A"
+    },
+    "book65-92dc51962a2c0584": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 34,
+      "reference": "EVT-195",
+      "display": "事件-195 · A"
+    },
+    "book65-ebd88926ce190937": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 30,
+      "reference": "EVT-221",
+      "display": "事件-221 · A"
+    },
+    "book65-e9dc7113be6309e2": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 35,
+      "reference": "EVT-224",
+      "display": "事件-224 · A"
+    },
+    "book65-332c904cdd803560": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 27,
+      "reference": "EVT-230",
+      "display": "事件-230 · A"
+    },
+    "book65-9b8820b7f572c070": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 26,
+      "reference": "EVT-247",
+      "display": "事件-247 · A"
+    },
+    "book65-18aa05cbffb7ac80": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 33,
+      "reference": "EVT-268",
+      "display": "事件-268 · A"
+    },
+    "book65-557d31f1a15e7d4a": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 2,
+      "reference": "EVT-347",
+      "display": "事件-347 · A"
+    },
+    "book65-5995f306607d3801": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 28,
+      "reference": "EVT-361",
+      "display": "事件-361 · A"
+    },
+    "book65-ce88e5e63e3ac235": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 14,
+      "reference": "EVT-428",
+      "display": "事件-428 · A"
+    },
+    "book65-f4dcef9a87b31db2": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 29,
+      "reference": "EVT-543",
+      "display": "事件-543 · A"
+    },
+    "book65-8e1aa67b7c4c1231": {
+      "keywords": [],
+      "graphicKeyword": false,
+      "isSquill": true,
+      "squillNumber": 31,
+      "reference": "EVT-571",
+      "display": "事件-571 · A"
+    },
+    "book65-865275215aebb470": {
+      "keywords": [
+        "公会领袖撒迪斯"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-0",
+      "display": "键钥-0 · A"
+    },
+    "book65-eed0939b6215f30d": {
+      "keywords": [
+        "帮我灭了这群害兽！"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-1",
+      "display": "键钥-1 · A"
+    },
+    "book65-469ebf7df5968e7a": {
+      "keywords": [
+        "一对壮实的驮兽"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-2",
+      "display": "键钥-2 · A"
+    },
+    "book65-bb44277817cacd1f": {
+      "keywords": [
+        "露出水面的白色石块"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-4",
+      "display": "键钥-4 · A"
+    },
+    "book65-9cfb631cccd76709": {
+      "keywords": [
+        "旅店老板达利"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-6",
+      "display": "键钥-6 · A"
+    },
+    "book65-f5505b8fdaf4bc40": {
+      "keywords": [
+        "林精莱亚蔻"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-9",
+      "display": "键钥-9 · A"
+    },
+    "book65-56d3a440a5ea6a66": {
+      "keywords": [
+        "林精莱亚蔻"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-9",
+      "display": "键钥-9 · B"
+    },
+    "book65-1181160498d19adc": {
+      "keywords": [
+        "新订的草药"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-13",
+      "display": "键钥-13 · A"
+    },
+    "book65-e6798cdb75b9f091": {
+      "keywords": [
+        "凯尔丝的消息"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-15",
+      "display": "键钥-15 · A"
+    },
+    "book65-044bffc00bc9794a": {
+      "keywords": [
+        "那什么鬼獠真是祸害"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-16",
+      "display": "键钥-16 · A"
+    },
+    "book65-9b4e7c51eba1faf1": {
+      "keywords": [
+        "我兄弟埃莱克"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-17",
+      "display": "键钥-17 · A"
+    },
+    "book65-87b8316ce457b6cb": {
+      "keywords": [],
+      "graphicKeyword": true,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-18",
+      "display": "键钥-18 · A"
+    },
+    "book65-6077d30977a99aec": {
+      "keywords": [
+        "红色小玻璃瓶"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-19",
+      "display": "键钥-19 · A"
+    },
+    "book65-bf996eeeae5e4773": {
+      "keywords": [
+        "锯齿状的圆形"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-23",
+      "display": "键钥-23 · A"
+    },
+    "book65-318ca2206c6e1f96": {
+      "keywords": [
+        "寂静的番茄地"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-24",
+      "display": "键钥-24 · A"
+    },
+    "book65-242d631f628f8717": {
+      "keywords": [
+        "一块孤零零的墓碑"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-26",
+      "display": "键钥-26 · A"
+    },
+    "book65-096d80fdbdb92b3f": {
+      "keywords": [
+        "皮革眼罩"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-28",
+      "display": "键钥-28 · B"
+    },
+    "book65-1f67341b50e3be0b": {
+      "keywords": [
+        "在下兽人语、通用语、精灵语和矮人语都颇算精通"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-31",
+      "display": "键钥-31 · A"
+    },
+    "book65-d77f9587e83c578b": {
+      "keywords": [
+        "彻头彻尾的胡言乱语"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-31",
+      "display": "键钥-31 · B"
+    },
+    "book65-96452c974de94850": {
+      "keywords": [],
+      "graphicKeyword": true,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-35",
+      "display": "键钥-35 · A"
+    },
+    "book65-bf729c832a4704de": {
+      "keywords": [
+        "染上了橙浆肺病"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-36",
+      "display": "键钥-36 · A"
+    },
+    "book65-210f990784b34c82": {
+      "keywords": [
+        "高耸入云的陡峭悬崖"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-37",
+      "display": "键钥-37 · A"
+    },
+    "book65-e48155ee47ac6de6": {
+      "keywords": [
+        "博斯克顿市场"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-38",
+      "display": "键钥-38 · A"
+    },
+    "book65-54cce3cac80c1f8e": {
+      "keywords": [
+        "博斯克顿市场"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-38",
+      "display": "键钥-38 · B"
+    },
+    "book65-134302b02172156d": {
+      "keywords": [
+        "只要我有合适的药引"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-40",
+      "display": "键钥-40 · A"
+    },
+    "book65-114f248ee93c6aac": {
+      "keywords": [
+        "鄙人经营各类医药产品"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-42",
+      "display": "键钥-42 · A"
+    },
+    "book65-fe37c9ce80448d6d": {
+      "keywords": [
+        "门上有个小小的方形锁孔"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-43",
+      "display": "键钥-43 · A"
+    },
+    "book65-849f9b5bd73f6029": {
+      "keywords": [
+        "新上过油的机关锁"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-51",
+      "display": "键钥-51 · A"
+    },
+    "book65-f89e7e4a6be66465": {
+      "keywords": [
+        "探出鼻子嗅了嗅"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-53",
+      "display": "键钥-53 · A"
+    },
+    "book65-930a1768c8767c63": {
+      "keywords": [
+        "从疣蹄症到橙浆肺病"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-55",
+      "display": "键钥-55 · A"
+    },
+    "book65-0ff223c7eecd905b": {
+      "keywords": [
+        "卡布·格林特"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-56",
+      "display": "键钥-56 · A"
+    },
+    "book65-51cccb1c48f1d344": {
+      "keywords": [
+        "用药杵子捣鼓着什么东西"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-57",
+      "display": "键钥-57 · A"
+    },
+    "book65-3b7766f6e6f3d13a": {
+      "keywords": [
+        "喊我老穆就行"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-61",
+      "display": "键钥-61 · A"
+    },
+    "book65-0dda2f3ad9dde238": {
+      "keywords": [
+        "有兴趣帮忙修缮酒馆吗"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-62",
+      "display": "键钥-62 · A"
+    },
+    "book65-af096b9cac38f8c2": {
+      "keywords": [
+        "修复这座桥"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-77",
+      "display": "键钥-77 · A"
+    },
+    "book65-a15110413046c4f8": {
+      "keywords": [
+        "大块碎木板"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-78",
+      "display": "键钥-78 · A"
+    },
+    "book65-141380ca3b82a8e7": {
+      "keywords": [
+        "发现了两个精致的锁孔"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-81",
+      "display": "键钥-81 · A"
+    },
+    "book65-6fc8865258d009b1": {
+      "keywords": [
+        "特殊的含毒刺毛"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-85",
+      "display": "键钥-85 · A"
+    },
+    "book65-9a91f746b5454761": {
+      "keywords": [
+        "这印迹看起来弯弯绕绕的"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-87",
+      "display": "键钥-87 · A"
+    },
+    "book65-af74c89beb2f7b26": {
+      "keywords": [
+        "石板引路"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-90",
+      "display": "键钥-90 · A"
+    },
+    "book65-23a035f1418dfa8e": {
+      "keywords": [
+        "在这潮湿的地下室似乎有些格格不入"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-92",
+      "display": "键钥-92 · A"
+    },
+    "book65-ccba419479c6e302": {
+      "keywords": [
+        "得有仙莓才行——那果子是粉色的"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-94",
+      "display": "键钥-94 · A"
+    },
+    "book65-99d4c68b8f050f2c": {
+      "keywords": [
+        "你给评评理咋样？"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-95",
+      "display": "键钥-95 · A"
+    },
+    "book65-2bf0805c97a7cc15": {
+      "keywords": [],
+      "graphicKeyword": true,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-96",
+      "display": "键钥-96 · A"
+    },
+    "book65-39e3860f24b80fd9": {
+      "keywords": [],
+      "graphicKeyword": true,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-97",
+      "display": "键钥-97 · A"
+    },
+    "book65-01aeafa137635d6a": {
+      "keywords": [
+        "一面精美的传家宝镜子"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-98",
+      "display": "键钥-98 · A"
+    },
+    "book65-b0008beaec3bce3f": {
+      "keywords": [
+        "第一个给我带来巨型松籽的流放者"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-99",
+      "display": "键钥-99 · A"
+    },
+    "book65-92dc7abb16407e55": {
+      "keywords": [
+        "动物都疯了"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-100",
+      "display": "键钥-100 · A"
+    },
+    "book65-89ffc86030a7f02d": {
+      "keywords": [
+        "积雪堆得足有齐膝深厚"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-102",
+      "display": "键钥-102 · A"
+    },
+    "book65-14738c62b53a4d85": {
+      "keywords": [
+        "住在维顿冻原"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-103",
+      "display": "键钥-103 · A"
+    },
+    "book65-37bb94ada163a60a": {
+      "keywords": [
+        "一蹦三十二尺"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-105",
+      "display": "键钥-105 · A"
+    },
+    "book65-e3dbf47bcebc8381": {
+      "keywords": [
+        "窗户赫然敞开"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-108",
+      "display": "键钥-108 · A"
+    },
+    "book65-28766ef33e014cd7": {
+      "keywords": [
+        "颌肉抖动，瞬间獠牙毕露"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-109",
+      "display": "键钥-109 · A"
+    },
+    "book65-2dd0491eba1152d8": {
+      "keywords": [
+        "很像一个锁眼"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-110",
+      "display": "键钥-110 · A"
+    },
+    "book65-02664f2d8f53efb3": {
+      "keywords": [
+        "白石英矿脉"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-117",
+      "display": "键钥-117 · A"
+    },
+    "book65-ae9876c04ccee0c9": {
+      "keywords": [
+        "银锁孔"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-119",
+      "display": "键钥-119 · A"
+    },
+    "book65-6d654a7ec5b68f5e": {
+      "keywords": [
+        "无事不得入内"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-123",
+      "display": "键钥-123 · A"
+    },
+    "book65-79101831231bac2d": {
+      "keywords": [
+        "穿着卫兵队长的制服"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-135",
+      "display": "键钥-135 · B"
+    },
+    "book65-7afe091df37a06d6": {
+      "keywords": [
+        "穿着卫兵队长的制服"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-135",
+      "display": "键钥-135 · C"
+    },
+    "book65-7209d4b2954d7c68": {
+      "keywords": [
+        "此类灵体的核心"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-143",
+      "display": "键钥-143 · A"
+    },
+    "book65-81f884dc29cab77c": {
+      "keywords": [
+        "石板引路"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-151",
+      "display": "键钥-151 · A"
+    },
+    "book65-489c959b4b6dc1a2": {
+      "keywords": [
+        "在下搜罗各式各样的宝石美玉"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-171",
+      "display": "键钥-171 · A"
+    },
+    "book65-18b087a391293d97": {
+      "keywords": [
+        "各种精细的植物素描和注解"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-180",
+      "display": "键钥-180 · A"
+    },
+    "book65-260127fac0009ba1": {
+      "keywords": [
+        "还有一群地精"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-203",
+      "display": "键钥-203 · A"
+    },
+    "book65-5f3d18c19311f4ea": {
+      "keywords": [
+        "石板引路"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-209",
+      "display": "键钥-209 · A"
+    },
+    "book65-8c161d4d0e915669": {
+      "keywords": [
+        "公会领袖撒迪斯"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-232",
+      "display": "键钥-232 · A"
+    },
+    "book65-8bbf59d2f46cbd77": {
+      "keywords": [
+        "他患上了衰心病"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-241",
+      "display": "键钥-241 · A"
+    },
+    "book65-a3f302333c44604e": {
+      "keywords": [
+        "俨然一座树上要塞"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-309",
+      "display": "键钥-309 · A"
+    },
+    "book65-2d518bcc7ea8ad0c": {
+      "keywords": [
+        "石板引路"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-331",
+      "display": "键钥-331 · A"
+    },
+    "book65-f8bf3b649920f36f": {
+      "keywords": [
+        "石板引路"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-404",
+      "display": "键钥-404 · A"
+    },
+    "book65-48477439a57126b4": {
+      "keywords": [
+        "找到宝珠，然后带来给我吧"
+      ],
+      "graphicKeyword": false,
+      "isSquill": false,
+      "squillNumber": 0,
+      "reference": "KEY-515",
+      "display": "键钥-515 · B"
+    }
+  }
+}
