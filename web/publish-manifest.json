@@ -1,7 +1,7 @@
 {
   "version": "4.0.1",
   "files": {
-    "app.js": "298e789abea76ec8584ec71f063a9654a6fa49abce8ef03426ec6349bf3b1d51",
+    "app.js": "d265e19056e63a02a7b73d3dff32281c359890fda887a0386725cd42cc2d0831",
     "app38.css": "0d675d3f40d4179790c7e03052b29bedf74206333eee8816662798dc778bc302",
     "art/approved-concept.png": "df72fbc93cee8358fd352ed3b4010e067da745d9b3493e48aa90b4ebb095cb1a",
     "art/arcana-back.jpg": "535e8b11cb9d13a36ae27456065f33d90c594ec44d002396a0663b9a340f888b",
@@ -75,8 +75,8 @@
     "art/wandering-symbol.jpg": "f61546f506b20a01324a03a20aecc0942b62cda62daf95b4f171a46c3d9cfeb8",
     "art/wandering-symbol.png": "d7b1c6c514fa611cd897f6912d33254bc7ce392f73d653a036ecb98cd65c7de9",
     "campaign-model.js": "6143bfd2a87aaf45aedc00ee0731a1823693a0c999b97e0d215c65ea876ab315",
-    "campaign.css": "0c026d2c58f6c0b54fd1bfc7f150001c26b763c6170b2a60f288f2fbc45ca4c9",
-    "campaign.js": "62e0e08d54e51364f2e153ec27b62402e560abde917030c92442bf8475953d0e",
+    "campaign.css": "9605011e6866b8e59eac4961a30e6222e0351bf075524e30807abfc06dd55d48",
+    "campaign.js": "9fc549013e6cc8b4e283fc2cbf0e2ea4a2dfffa4163c7c1c2ea5c245457c82eb",
     "card-layout.js": "2bbea486076f5a77f46cd894de5f4d9aae5316190b532f7d31d501dc55753941",
     "cards/art/reviewed67/NPC-0A.png": "761f296041c4ba1f421a81dc1e4848335b80237be85bf3983781ae7786078540",
     "cards/art/reviewed67/NPC-0B.png": "7920560c4fc5e637829e75f561f56d758aa25e3ea107ca570c3a6e1842f1f3a0",
@@ -1228,7 +1228,7 @@
     "music/4.mp3": "bae2df65c267b6310d79cb814eb4f7d8c4410a9230cd621d8f2ec9eedd6982a2",
     "music/5.mp3": "8fe359c1bd119fc53b1876f59b8dbd5d562afb05c5aa7e5c5bd890d86bcc693d",
     "music/theme.mp3": "e6dbcb5033fadb9ccfed69754d6c904afb9e00ce9411fac6400c1bd175556a38",
-    "precache.js": "3f62e0cb3f07bcfc221ed11a3ce4d790b80cf28b03563f916ee3627138c67b2d",
+    "precache.js": "10b5b157b457e02e84ce5786c6cb8097f9f429cadd025f5d5cd08e85669ef4b4",
     "skill-rules.js": "f80813fcc265cd2c9a7202e8cda1ed1e696439d8ebe2c59e93c54b886c390cc3",
     "skills92-data.js": "15ba167aa0cebce0c7b1a1235c3ed4384eb15006633ff4f21bced3242a22ff0d",
     "skills92.css": "6dc01e28b19375cb90082b1f04540ccbd1846440b3e171f1e51cde633baf696d",

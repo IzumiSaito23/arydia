@@ -39,7 +39,44 @@ body[data-view=map] #main{padding-bottom:88px!important}.modal[data-kind^=campai
 @media(prefers-reduced-motion:reduce){.camp-map-tool:before,.camp-map-tool svg{transition:none!important}.camp-map-tool:active:enabled svg{transform:none}}
 .camp-search-actions{display:flex;align-items:center;gap:8px}.camp-search-actions .btn{display:flex;align-items:center;gap:7px;background:none;padding:7px}.camp-search-actions svg{width:21px;height:21px}.camp-search-actions .camp-round{background:var(--camp-tint);border-radius:50%;width:42px;height:42px;display:grid;place-items:center}.camp-search-intro{margin-top:16px;padding:20px}.camp-search-intro h3{font-size:18px;margin:0 0 14px}.camp-search-intro p{font-size:13px;line-height:1.9}.camp-search-intro small{font-size:12px;color:var(--camp-muted)}.camp-result{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:74px;padding:14px}.camp-result .camp-result-copy{display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;margin:0}.camp-result-copy small{font-size:12px;color:var(--camp-muted)}.camp-result i{color:var(--camp-accent);width:22px;height:22px}.camp-result svg{width:22px;height:22px}.camp-recent-title{font-size:15px;margin:24px 0 10px}.camp-search-dock{background:var(--paper);padding:10px 0 0}.camp-search-dock small{display:flex;gap:7px;align-items:center;font-size:11px}.camp-search-dock svg{width:17px;height:17px}.camp-search-dock input[type=search]{background:var(--camp-paper);border:1px solid var(--camp-accent);border-radius:18px;min-height:56px}.camp-number-top{display:flex;gap:12px;align-items:center}.camp-number-top select{max-width:40%;padding:10px;border-radius:15px}.camp-number-top output{flex:1;text-align:right;font-size:30px;font-weight:700}.camp-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:24px}.camp-keypad .btn{font-size:24px;min-height:60px;border-radius:22px}.growth-footer{display:flex;gap:8px}.growth-footer .camp-racial-pill{flex:1;min-width:0}.growth-footer .btn{border-radius:30px;min-height:44px}.skill-title{font-family:inherit!important}.camp-card-title{background:#ece2ee}.camp-card-title:has(+.camp-variants),.modal[data-kind=campaignCard]:has([data-category="人物"]) .camp-card-title{background:#f0e7ce}.camp-card-body{background:#f8f5eb}
 .camp-map,:root[data-theme=dark] .camp-map{background:var(--paper)}.camp-map-top{align-items:center;pointer-events:none}.camp-map-top>div{display:flex;align-items:center;gap:7px}.camp-map-top button{pointer-events:auto}.camp-map-top .camp-map-top-icon{width:40px;height:40px;background:transparent;padding:8px;font-size:25px}.camp-map-top-icon svg{width:24px;height:24px}.camp-map-dock{display:flex;flex-direction:column;padding:0 12px 9px;height:var(--panel-height,auto);max-height:78%;min-height:125px;background:color-mix(in srgb,var(--paper) 68%,transparent);color:var(--ink);border-radius:20px}.camp-map-handle{height:22px;min-height:22px;display:grid;place-items:center;cursor:ns-resize;touch-action:none;margin:0 -12px}.camp-map-handle i{width:32px;height:4px;background:var(--muted);opacity:.4;border-radius:5px}#camp-map-info{min-height:0;display:flex;flex:1;flex-direction:column}.camp-map-header{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:10px;flex-shrink:0}.camp-map-header>div{min-width:0;flex:1}.camp-map-header h2{font-size:17px;line-height:1.45;margin:3px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.camp-map-header small{font-size:11px;margin:0}.camp-panel-toggle{background:none!important;min-width:32px;min-height:32px;padding:7px}.camp-panel-toggle svg{width:18px;height:18px;transform:rotate(180deg)}.camp-map-expanded{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1}.camp-map-expanded>p{margin:4px 0 8px}.camp-map-expanded .camp-summary{margin:0 0 3px}.camp-map-dock.collapsed{height:auto;min-height:0}.camp-map-dock.collapsed .camp-map-expanded{display:none}.camp-map-dock.collapsed .camp-panel-toggle svg{transform:none}.camp-map-controls-row{flex-shrink:0;margin-top:5px}.camp-map-local{gap:8px}.camp-map-local .btn{border-radius:30px}.camp-map-travel .btn{min-height:44px;border-radius:30px!important;font-size:16px}.camp-map-tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.camp-map-tools-grid .btn,.camp-settings-link{border:1px solid var(--camp-line);background:var(--camp-paper);border-radius:14px;min-height:48px;text-align:left;margin:0 0 12px;justify-content:space-between}.camp-save-card{border:1px solid var(--camp-line);background:var(--camp-paper);border-radius:18px;padding:16px;margin:12px 0}.camp-save-card h3{font-size:16px;margin:0 0 6px}.camp-save-card small{color:var(--camp-muted)}.camp-save-card>div{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}#camp-map-save-name{width:100%;min-height:48px;font:inherit;border:1px solid var(--camp-line);border-radius:15px;padding:10px;background:var(--paper);color:var(--ink)}.camp-map:fullscreen{height:100dvh}
-@media(max-width:360px),(min-resolution:1dppx) and (max-height:500px){.camp-map-dock .camp-summary{flex-wrap:wrap}.camp-map-local{flex-direction:row}.camp-map-travel{flex:1;justify-content:flex-end}.camp-map-controls-row{flex-wrap:wrap}.camp-map-tools{min-width:155px}.camp-map-travel .btn{font-size:14px}.camp-map-dock{max-height:85%}}
+/* Match the map panel's wide and narrow arrangements in the Android app. */
+.camp-map-dock{bottom:10px;left:10px;right:10px;padding:8px 12px;border-radius:20px;box-shadow:0 2px 5px #131b172c}
+.camp-map-handle{height:16px;min-height:16px}
+.camp-map-header h2{font-size:17px}
+.camp-map-header small,.camp-map-dock .camp-map-expanded>p{font-size:12px;line-height:1.5}
+.camp-map-dock .camp-map-expanded>p{margin:4px 0 2px}
+.camp-map-dock .camp-summary{display:flex;justify-content:space-between;align-items:center}
+.camp-map-local{width:88px}
+.camp-map-local .btn{width:100%;height:32px;min-width:0}
+.camp-map-dock [data-camp=mapArrive]{background:var(--selected);color:var(--teal);min-width:116px;max-width:none;padding-inline:12px}
+.camp-map-controls-row{gap:0}
+#camp-map-tokens{flex:3.3;justify-content:flex-start}
+.camp-map-tools{flex:5;justify-content:stretch}
+.camp-map-tools .camp-map-tool{flex:1;min-width:0;width:auto;height:60px;padding:0}
+.camp-map-tools .camp-map-tool svg{width:min(26px,100%);height:26px}
+.camp-travel-token.btn{flex:1;min-width:0;min-height:60px;justify-content:center;max-width:54px}
+.camp-token-art{width:min(42px,100%);height:auto;aspect-ratio:1}
+@media(max-width:383px){
+ .camp-map-dock .camp-summary{align-items:stretch;flex-direction:column;gap:8px}
+ .camp-map-local{width:100%;flex-direction:row}
+ .camp-map-local .btn{height:40px}
+ .camp-map-travel{width:100%}
+ .camp-map-dock [data-camp=mapArrive]{flex:1}
+ .camp-map-controls-row{flex-direction:column;align-items:stretch}
+ #camp-map-tokens{justify-content:space-around}
+ .camp-travel-token.btn{max-width:none}
+ .camp-map-tools .camp-map-tool{height:48px}
+}
+#camp-map-references .btn{border-radius:9px;min-height:29px;color:#283b35;background:#d4c6a2}
+#camp-map-references [data-map-ref="BIG"]{background:#d9a08a}
+#camp-map-references [data-map-ref="MED"]{background:#b9ba86}
+#camp-map-references [data-map-ref="SML"]{background:#99baa2}
+#camp-map-references [data-map-ref="LNG"]{background:#8db1b9}
+#camp-map-references [data-map-ref="POI"]{background:#91c1cf}
+:root[data-theme=dark] #camp-map-references .btn{color:var(--ink);background:var(--camp-tint)}
+.camp-map-detail{display:block;max-height:270px;margin:10px auto}
+.camp-map-detail-title{font-size:19px;margin:0}
+.camp-map-detail-help{margin:12px 0;color:var(--camp-muted);font-size:12px}
 .camp-character-tab-row{display:flex;align-items:center;gap:8px;margin:8px 0 12px}.camp-character-tab-row .record-tabs{flex:1;margin:0}.camp-character-tab-row>.btn{display:flex;align-items:center;gap:5px;border-radius:28px;padding:8px 11px;min-height:44px;font-size:12px}.camp-character-tab-row>.btn svg{width:18px;height:18px}.camp-path-symbol{width:27px;height:27px;object-fit:contain}.traveler-race-level{display:flex;align-items:center;gap:8px;margin:10px 0}.traveler-race-level .traveler-level{margin:0}.traveler-race-level small{font-size:12px}.path-select-row{display:flex;align-items:center;gap:7px}.path-select-row b{font-size:13px}.traveler.compact-hero{min-height:56px;height:64px;border-radius:16px;margin-bottom:10px;background:var(--sage);display:flex;align-items:center}.compact-hero .traveler-art{position:relative;inset:auto;width:46px;height:46px;object-fit:cover;border-radius:12px;margin:8px}.compact-hero .traveler-copy{position:static;padding:8px}.compact-hero .traveler-copy h2{font-size:18px;margin:0}.compact-hero .traveler-race-level{margin:3px 0;font-size:11px}.compact-hero .path-select-row{position:absolute;right:12px;bottom:15px}.compact-hero .camp-path-symbol{width:20px;height:20px}
 
 #camp-map-svg{position:absolute;top:44px;height:calc(100% - var(--map-panel-size,250px) - 48px)}
@@ -60,9 +97,24 @@ body[data-search-workspace=true]{overflow:hidden}body[data-search-workspace=true
 .camp-card-scan{display:block;margin-block:10px}
 .camp-card-scan img{display:block;width:100%;height:auto;max-height:75dvh;object-fit:contain;border-radius:10px}
 .camp-card-cutout img{width:auto;max-width:100%;max-height:min(235px,34dvh);margin-inline:auto;border-radius:0}
-.camp-map-top .camp-map-battle{white-space:nowrap;padding-inline:12px}
+/* Reserve the top rail for location references and map tools. */
+.camp-map-top .camp-map-battle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:0 10px;min-height:40px;background:var(--camp-tint);color:var(--camp-accent)}
+.camp-map-battle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .camp-map-top #camp-map-references{min-width:0;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
-.camp-map-top>div:last-child{flex-shrink:0}
+#camp-map-references .btn{flex:none;white-space:nowrap}
+.camp-map-top>div:last-child{flex-shrink:0;gap:4px}
+/* Map coordinates are normalized to board units. Keep UI icon strokes off the map artwork. */
+#camp-map-svg{stroke:none;top:calc(54px + var(--safe-top,0px));height:calc(100% - var(--map-panel-size,250px) - 68px - var(--safe-top,0px))}
+body[data-view=map].camp-map-immersive #main{padding-bottom:0!important}
+body[data-view=map].camp-map-immersive .camp-map{height:calc(100dvh - var(--safe-bottom,0px))}
+body[data-view=map].camp-map-immersive>#nav,
+body[data-view=map].camp-map-immersive>#mini-player{display:none!important}
+.camp-map-top .camp-map-top-icon[aria-pressed=true]{background:var(--camp-tint)}
+.camp-map-detail-links{display:flex;flex-wrap:wrap;gap:8px}
+.camp-map-detail-links:empty{display:none}
+.camp-replacement input{width:100%;min-height:48px;font:inherit;border:1px solid var(--camp-line);border-radius:14px;padding:10px 12px;background:var(--paper);color:var(--ink)}
+.camp-replacement-match,.camp-replacement-current{font-weight:700}
+.modal[data-kind="campaignMapReplace"] [hidden]{display:none!important}
 body[data-view=combat95]>#nav,body[data-view=combat95]>#mini-player,body[data-view=combat95]>.masthead{display:none!important}
 body[data-view=combat95] #main{position:fixed;inset:0;margin:0;padding:0;width:100%;max-width:none}
 .camp-battle-frame{width:100%;height:100%;display:block;border:0}
